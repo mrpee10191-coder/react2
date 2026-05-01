@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js">
+    </script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js">
+    </script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <link rel="stylesheet" href="./style.css">
+
+</head>
+
+<body class="gradient">
+    <div id="root">
+        <script type="text/babel">
+            const { useState } = React;
+            function App() {
+                const [value, setValue] = useState('Join Your Sport Squad! ▼');
+                
+                const [list, setList] = useState([]);
+
+                const [name, setName] = useState("");
+                
+                const placeholder = "Type your name...";
+
+                const addName = () => {
+                    if (name.trim() === "" || value === "Join Your Sport Squad! ▼") {
+                        alert("Please enter your name and select a sport!");
+                        return;
+                    }
+
+                    const newItem = {
+                        sport: value,
+                        name: name
+                    };
+
+                    setList(prev => [...prev, newItem]);
+                    setName("");
+                };
+
+                return (
+                    <div className="container">
+                        <div className="top">
+                            <h1 className="top__title">SPORT</h1>
+                            <div className="select">
+                                <select value={value} onChange={(e) => setValue(e.target.value)} defaultValue="Join Your Sport Squad! ▼" className="top__select">
+                                    <option disabled>Join Your Sport Squad! ▼</option>
+                                    <option value="football">⚽ Football</option>
+                                    <option value="basketball">🏀 Basketball</option>
+                                    <option value="tennis">🏸 Tennis</option>
+                                    <option value="swimming">🏊‍♂️ Swimming</option>
+                                    <option value="cycling">🚴‍♂️ Cycling</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div className="addNote">
+                            <input type="text" className="addNote__input" placeholder={placeholder} value={name} onChange={(e) => setName(e.target.value)} />
+                            <button className="addNote__btn" onClick={(e) => addName(e)}>ADD</button>
+                        </div>
+                        <div className="list">
+                            <div className="list__item" key={'football'}>
+                                <h2 className="list__item-title">⚽ Football</h2>
+                                {list.filter(item => item.sport === "football").length === 0 ? (
+                                    <p className="list__item-text">
+                                        Be the first to join your sport squad!
+                                    </p>
+                                ) : (
+                                    list
+                                        .filter(item => item.sport === "football")
+                                        .map((item, index) => (
+                                            <p key={index} className="list__item-text">{item.name}</p>
+                                        ))
+                                )}
+                            </div>
+                            <div className="list__item" key={'basketball'}>
+                                <h2 className="list__item-title">🏀 Basketball</h2>
+                                {list.filter(item => item.sport === "basketball").length === 0 ? (
+                                    <p className="list__item-text">
+                                        Be the first to join your sport squad!
+                                    </p>
+                                ) : (
+                                    list
+                                        .filter(item => item.sport === "basketball")
+                                        .map((item, index) => (
+                                            <p key={index} className="list__item-text">{item.name}</p>
+                                        ))
+                                )}
+                            </div>
+                            <div className="list__item" key={'tennis'}>
+                                <h2 className="list__item-title">🏸 Tennis</h2>
+                                {list.filter(item => item.sport === "tennis").length === 0 ? (
+                                    <p className="list__item-text">
+                                        Be the first to join your sport squad!
+                                    </p>
+                                ) : (
+                                    list
+                                        .filter(item => item.sport === "tennis")
+                                        .map((item, index) => (
+                                            <p key={index} className="list__item-text">{item.name}</p>
+                                        ))
+                                )}
+                            </div>
+                            <div className="list__item" key={'swimming'}>
+                                <h2 className="list__item-title">🏊‍♂️ Swimming</h2>
+                                {list.filter(item => item.sport === "swimming").length === 0 ? (
+                                    <p className="list__item-text">
+                                        Be the first to join your sport squad!
+                                    </p>
+                                ) : (
+                                    list
+                                        .filter(item => item.sport === "swimming")
+                                        .map((item, index) => (
+                                            <p key={index} className="list__item-text">{item.name}</p>
+                                        ))
+                                )}
+                            </div>
+                            <div className="list__item" key={'cycling'}>
+                                <h2 className="list__item-title">🚴‍♂️ Cycling</h2>
+                                {list.filter(item => item.sport === "cycling").length === 0 ? (
+                                    <p className="list__item-text">
+                                        Be the first to join your sport squad!
+                                    </p>
+                                ) : (
+                                    list
+                                        .filter(item => item.sport === "cycling")
+                                        .map((item, index) => (
+                                            <p key={index} className="list__item-text">{item.name}</p>
+                                        ))
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const app = document.getElementById('root');
+            const root = ReactDOM.createRoot(app);
+            root.render(<App />);
+        </script>
+    </div>
+</body>
+
+</html>
